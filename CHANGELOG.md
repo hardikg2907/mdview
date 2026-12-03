@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Bumped `glob` (pulled in by `@fastify/static`) to 14.0.7 for GHSA-qxr8-q827-836c (moderate).
+
 ### Fixed
 - **Live reload did nothing for a single-file root on Windows** (`mdview README.md`). The watcher now sees saves to that file on Windows too.
 
