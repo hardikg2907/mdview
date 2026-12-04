@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Security
-- Bumped `glob` (pulled in by `@fastify/static`) to 14.0.7 for GHSA-qxr8-q827-836c (moderate).
+## [0.11.3] — 2026-12-04
 
 ### Fixed
 - **Live reload did nothing for a single-file root on Windows** (`mdview README.md`). The watcher now sees saves to that file on Windows too.
+
+### Security
+- **Shipped dependencies are updated so `npm audit --omit=dev` reports 0 vulnerabilities in both packages.** `glob` 14.0.5 → 14.0.7 (GHSA-qxr8-q827-836c, moderate: `ignore` patterns skipped the brace-expansion limit) in the CLI and in `apps/vscode`. It was not reachable as mdview is configured: `@fastify/static` calls `glob` only with `wildcard: false`, and mdview uses the default. `@fastify/static` 11 and `chokidar` 5 are also taken. `@fastify/static` 11 no longer serves dotfiles from the bundled client folder; that folder holds none, so nothing you see changes.
 
 ## [0.11.2] — 2026-11-15
 
