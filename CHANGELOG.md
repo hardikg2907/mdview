@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Bumped `minimatch` (pulled in by `@fastify/static` through `glob`) 11.0.8 → 11.0.12 for GHSA-3924-r96c-gp9w (low) in the CLI and in `apps/vscode`. It was not reachable as mdview is configured: `@fastify/static` calls `glob` only with `wildcard: false`, and mdview uses the default.
+
 ## [0.11.3] — 2026-12-04
 
 ### Fixed
