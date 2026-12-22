@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Security
+- Bumped `semver` (pulled in by `fastify`) to 7.8.6 for GHSA-rfgr-cjwv-66j6 (moderate: slow regular expression in range parsing): 7.7.4 → 7.8.6 in the CLI and 7.8.5 → 7.8.6 in `apps/vscode`. `npm audit --omit=dev` reports 0 vulnerabilities in both packages again.
 - Bumped `minimatch` (pulled in by `@fastify/static` through `glob`) 11.0.8 → 11.0.12 for GHSA-3924-r96c-gp9w (low) in the CLI and in `apps/vscode`. It was not reachable as mdview is configured: `@fastify/static` calls `glob` only with `wildcard: false`, and mdview uses the default.
 
 ## [0.11.3] — 2026-12-04
